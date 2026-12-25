@@ -130,7 +130,8 @@ jobs:
 
   sign:
     needs: [prepare, build]
-    if: github.repository == 'YuriPlanet/vera20k-shell' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    # Official releases sign on upstream main; staged fork releases sign on stage.
+    if: github.event_name == 'workflow_dispatch' && ((github.repository == 'YuriPlanet/vera20k-shell' && github.ref == 'refs/heads/main') || (github.repository == 'cucusopiah/vera20k-shell' && github.ref == 'refs/heads/stage'))
     environment: android-signing
     runs-on: ubuntu-24.04
     timeout-minutes: 10
