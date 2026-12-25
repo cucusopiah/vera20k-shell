@@ -3,6 +3,9 @@
 
     <!-- Everything else (permissions, VeraActivity, the map-picture service, the
          file provider) comes from the :vera-activity library's manifest. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <application
         android:label="VERA20K"
         android:icon="@mipmap/ic_launcher_vera"
